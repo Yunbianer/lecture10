@@ -12,7 +12,8 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
-  int _index = 0;
+  int _index =
+      (int.tryParse(Uri.base.queryParameters['tab'] ?? '') ?? 0).clamp(0, 1);
 
   @override
   Widget build(BuildContext context) {
